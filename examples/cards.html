@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cards Example - ChaiCSS</title>
+    <script src="../chai.js"></script>
+  </head>
+  <body
+    class="chai-bg-slate-100 chai-min-h-screen chai-p-10 chai-flex chai-flex-col chai-items-center"
+  >
+    <h1 class="chai-text-4xl chai-font-bold chai-text-slate-900 chai-mb-12">
+      Card Components
+    </h1>
+
+    <div
+      class="chai-flex chai-flex-wrap chai-gap-8 chai-justify-center chai-max-w-6xl"
+    >
+      <!-- Profile Card -->
+      <div
+        class="chai-bg-white chai-p-8 chai-rounded-3xl chai-shadow-xl chai-w-80 chai-flex chai-flex-col chai-items-center chai-gap-4 chai-transition hover:chai-shadow-2xl"
+      >
+        <div
+          class="chai-w-24 chai-h-24 chai-bg-indigo-500 chai-rounded-full chai-shadow-inner chai-flex chai-items-center chai-justify-center chai-text-white chai-text-3xl chai-font-bold"
+        >
+          JD
+        </div>
+        <div class="chai-text-center">
+          <h2 class="chai-text-xl chai-font-bold chai-text-slate-900">
+            John Doe
+          </h2>
+          <p class="chai-text-sm chai-text-slate-500 chai-font-medium">
+            Software Engineer
+          </p>
+        </div>
+        <div class="chai-flex chai-gap-3 chai-mt-2 chai-w-full">
+          <button
+            class="chai-flex-1 chai-bg-indigo-600 chai-text-white chai-py-2 chai-rounded-xl chai-font-semibold chai-transition"
+          >
+            Follow
+          </button>
+          <button
+            class="chai-flex-1 chai-bg-slate-100 chai-text-slate-700 chai-py-2 chai-rounded-xl chai-font-semibold chai-transition"
+          >
+            Message
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Card -->
+      <div
+        class="chai-bg-white chai-rounded-3xl chai-shadow-xl chai-w-80 chai-overflow-hidden chai-transition hover:chai-shadow-2xl"
+      >
+        <div class="chai-h-48 chai-bg-emerald-400 chai-relative">
+          <div
+            class="chai-absolute chai-top-4 chai-right-4 chai-bg-white chai-text-emerald-600 chai-text-xs chai-font-bold chai-px-3 chai-py-1 chai-rounded-full"
+          >
+            NEW
+          </div>
+        </div>
+        <div class="chai-p-6 chai-flex chai-flex-col chai-gap-3">
+          <div class="chai-flex chai-justify-between chai-items-start">
+            <h2 class="chai-text-lg chai-font-bold chai-text-slate-900">
+              Premium Planter
+            </h2>
+            <span class="chai-text-lg chai-font-black chai-text-emerald-600"
+              >$49</span
+            >
+          </div>
+          <p class="chai-text-sm chai-text-slate-500 chai-leading-normal">
+            Minimalist ceramic planter for your indoor plants. Includes
+            drainage.
+          </p>
+          <button
+            class="chai-w-full chai-bg-slate-900 chai-text-white chai-py-3 chai-rounded-xl chai-font-bold chai-mt-2 chai-transition"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Article Card -->
+      <div
+        class="chai-bg-white chai-rounded-3xl chai-shadow-xl chai-w-80 chai-overflow-hidden chai-transition hover:chai-shadow-2xl chai-flex chai-flex-col"
+      >
+        <div class="chai-h-40 chai-bg-rose-400"></div>
+        <div
+          class="chai-p-6 chai-flex chai-flex-col chai-flex-1 chai-justify-between"
+        >
+          <div>
+            <span
+              class="chai-text-xs chai-font-bold chai-text-rose-500 chai-uppercase chai-tracking-wider"
+              >Design System</span
+            >
+            <h2
+              class="chai-text-xl chai-font-bold chai-text-slate-900 chai-mt-2 chai-mb-3"
+            >
+              Building Utility CSS Engines
+            </h2>
+            <p class="chai-text-sm chai-text-slate-600 chai-leading-normal">
+              Discover how to write a JS parser that acts exactly like modern
+              CSS frameworks.
+            </p>
+          </div>
+          <div class="chai-flex chai-items-center chai-gap-3 chai-mt-6">
+            <div
+              class="chai-w-8 chai-h-8 chai-bg-slate-200 chai-rounded-full"
+            ></div>
+            <div>
+              <div class="chai-text-xs chai-font-bold chai-text-slate-900">
+                Alice Smith
+              </div>
+              <div class="chai-text-xs chai-text-slate-500">Aug 24, 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

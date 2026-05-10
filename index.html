@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChaiCSS - Lightweight Utility-First CSS Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="./chai.js"></script>
+  </head>
+  <body
+    class="chai-bg-slate-50 chai-text-slate-900 chai-font-normal chai-leading-normal chai-m-0"
+  >
+    <!-- Navigation -->
+    <nav
+      class="chai-bg-white chai-border-b chai-border-slate-200 chai-sticky chai-top-0 chai-z-50 chai-px-6 chai-py-4 chai-flex chai-justify-between chai-items-center"
+    >
+      <div
+        class="chai-text-2xl chai-font-black chai-text-indigo-600 chai-flex chai-items-center chai-gap-2"
+      >
+        <svg
+          class="chai-w-8 chai-h-8"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M13 10V3L4 14h7v7l9-11h-7z"
+          ></path>
+        </svg>
+        Chai<span class="chai-text-slate-900">CSS</span>
+      </div>
+      <div
+        class="chai-flex chai-gap-6 chai-items-center chai-hidden md:chai-flex"
+      >
+        <a
+          href="#docs"
+          class="chai-text-sm chai-font-semibold chai-text-slate-600 hover:chai-text-indigo-600 chai-transition"
+          >Documentation</a
+        >
+        <a
+          href="#components"
+          class="chai-text-sm chai-font-semibold chai-text-slate-600 hover:chai-text-indigo-600 chai-transition"
+          >Components</a
+        >
+        <a
+          href="#"
+          class="chai-bg-slate-900 chai-text-white chai-px-5 chai-py-2.5 chai-rounded-lg chai-text-sm chai-font-semibold chai-shadow-md chai-transition"
+          >GitHub</a
+        >
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="chai-relative chai-bg-white chai-overflow-hidden chai-border-b chai-border-slate-200"
+    >
+      <div
+        class="chai-max-w-7xl chai-mx-auto chai-px-6 chai-py-24 chai-text-center"
+      >
+        <h1
+          class="chai-text-5xl md:chai-text-6xl chai-font-extrabold chai-text-slate-900 chai-tracking-tight chai-mb-6"
+        >
+          Utility-first CSS.<br />
+          <span class="chai-text-indigo-600">Zero build step.</span>
+        </h1>
+        <p
+          class="chai-text-xl chai-text-slate-600 chai-max-w-2xl chai-mx-auto chai-mb-10 chai-leading-relaxed"
+        >
+          A lightweight JavaScript engine that parses utility classes like
+          Tailwind CSS directly in the browser and applies styles dynamically.
+          Just drop it in and start designing.
+        </p>
+        <div
+          class="chai-flex chai-flex-col sm:chai-flex-row chai-gap-4 chai-justify-center chai-items-center"
+        >
+          <a
+            href="#playground"
+            class="chai-bg-indigo-600 chai-text-white chai-px-8 chai-py-4 chai-rounded-xl chai-font-bold chai-text-lg chai-shadow-lg chai-transition"
+          >
+            Try the Playground
+          </a>
+          <a
+            href="#"
+            class="chai-bg-slate-100 chai-text-slate-700 chai-px-8 chai-py-4 chai-rounded-xl chai-font-bold chai-text-lg chai-border chai-border-slate-200 chai-shadow-sm chai-transition"
+          >
+            View Documentation
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Playground Section -->
+    <section id="playground" class="chai-py-20 chai-px-6 chai-bg-slate-50">
+      <div class="chai-max-w-5xl chai-mx-auto">
+        <div class="chai-text-center chai-mb-12">
+          <h2 class="chai-text-3xl chai-font-bold chai-text-slate-900">
+            Live Playground
+          </h2>
+          <p class="chai-text-slate-600 chai-mt-4">
+            Type classes in the input below and see them applied instantly.
+          </p>
+        </div>
+        <div
+          class="chai-flex chai-flex-col md:chai-flex-row chai-gap-8 chai-bg-white chai-p-8 chai-rounded-3xl chai-shadow-xl chai-border chai-border-slate-100"
+        >
+          <div class="chai-flex-1">
+            <label
+              class="chai-block chai-text-sm chai-font-bold chai-text-slate-700 chai-mb-3"
+              >Edit ChaiCSS Classes:</label
+            >
+            <textarea
+              id="playground-input"
+              class="chai-w-full chai-h-48 chai-border chai-border-slate-200 chai-rounded-2xl chai-p-5 chai-font-mono chai-text-sm chai-text-slate-800 chai-bg-slate-50 chai-transition focus:chai-border-indigo-500 focus:chai-shadow-md"
+              style="outline: none"
+            >
+chai-bg-indigo-500 chai-text-white chai-p-8 chai-rounded-2xl chai-shadow-2xl chai-text-center chai-font-bold chai-text-2xl chai-transition-slow chai-cursor-pointer</textarea
+            >
+          </div>
+          <div
+            class="chai-flex-1 chai-flex chai-items-center chai-justify-center chai-p-8 chai-bg-slate-100 chai-rounded-2xl chai-border chai-border-slate-200"
+          >
+            <div
+              id="playground-preview"
+              class="chai-bg-indigo-500 chai-text-white chai-p-8 chai-rounded-2xl chai-shadow-2xl chai-text-center chai-font-bold chai-text-2xl chai-transition-slow chai-cursor-pointer"
+            >
+              ✨ Interactive Preview
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Palette Section -->
+    <section
+      class="chai-py-20 chai-px-6 chai-bg-white chai-border-t chai-border-slate-200"
+    >
+      <div class="chai-max-w-5xl chai-mx-auto">
+        <h2 class="chai-text-3xl chai-font-bold chai-text-slate-900 chai-mb-10">
+          Beautiful Default Colors
+        </h2>
+        <div class="chai-grid chai-grid-cols-2 md:chai-grid-cols-5 chai-gap-6">
+          <!-- Indigo -->
+          <div class="chai-flex chai-flex-col chai-gap-2">
+            <div
+              class="chai-text-sm chai-font-bold chai-text-slate-700 chai-mb-2"
+            >
+              Indigo
+            </div>
+            <div
+              class="chai-h-12 chai-bg-indigo-100 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-indigo-800 chai-font-medium"
+            >
+              100
+            </div>
+            <div
+              class="chai-h-12 chai-bg-indigo-300 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-indigo-900 chai-font-medium"
+            >
+              300
+            </div>
+            <div
+              class="chai-h-12 chai-bg-indigo-500 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              500
+            </div>
+            <div
+              class="chai-h-12 chai-bg-indigo-700 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              700
+            </div>
+            <div
+              class="chai-h-12 chai-bg-indigo-900 chai-rounded-lg chai-shadow-lg chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-indigo-100 chai-font-medium"
+            >
+              900
+            </div>
+          </div>
+          <!-- Rose -->
+          <div class="chai-flex chai-flex-col chai-gap-2">
+            <div
+              class="chai-text-sm chai-font-bold chai-text-slate-700 chai-mb-2"
+            >
+              Rose
+            </div>
+            <div
+              class="chai-h-12 chai-bg-rose-100 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-rose-800 chai-font-medium"
+            >
+              100
+            </div>
+            <div
+              class="chai-h-12 chai-bg-rose-300 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-rose-900 chai-font-medium"
+            >
+              300
+            </div>
+            <div
+              class="chai-h-12 chai-bg-rose-500 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              500
+            </div>
+            <div
+              class="chai-h-12 chai-bg-rose-700 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              700
+            </div>
+            <div
+              class="chai-h-12 chai-bg-rose-900 chai-rounded-lg chai-shadow-lg chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-rose-100 chai-font-medium"
+            >
+              900
+            </div>
+          </div>
+          <!-- Emerald -->
+          <div class="chai-flex chai-flex-col chai-gap-2">
+            <div
+              class="chai-text-sm chai-font-bold chai-text-slate-700 chai-mb-2"
+            >
+              Emerald
+            </div>
+            <div
+              class="chai-h-12 chai-bg-emerald-100 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-emerald-800 chai-font-medium"
+            >
+              100
+            </div>
+            <div
+              class="chai-h-12 chai-bg-emerald-300 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-emerald-900 chai-font-medium"
+            >
+              300
+            </div>
+            <div
+              class="chai-h-12 chai-bg-emerald-500 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              500
+            </div>
+            <div
+              class="chai-h-12 chai-bg-emerald-700 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              700
+            </div>
+            <div
+              class="chai-h-12 chai-bg-emerald-900 chai-rounded-lg chai-shadow-lg chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-emerald-100 chai-font-medium"
+            >
+              900
+            </div>
+          </div>
+          <!-- Amber -->
+          <div class="chai-flex chai-flex-col chai-gap-2">
+            <div
+              class="chai-text-sm chai-font-bold chai-text-slate-700 chai-mb-2"
+            >
+              Amber
+            </div>
+            <div
+              class="chai-h-12 chai-bg-amber-100 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-amber-800 chai-font-medium"
+            >
+              100
+            </div>
+            <div
+              class="chai-h-12 chai-bg-amber-300 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-amber-900 chai-font-medium"
+            >
+              300
+            </div>
+            <div
+              class="chai-h-12 chai-bg-amber-500 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              500
+            </div>
+            <div
+              class="chai-h-12 chai-bg-amber-700 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              700
+            </div>
+            <div
+              class="chai-h-12 chai-bg-amber-900 chai-rounded-lg chai-shadow-lg chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-amber-100 chai-font-medium"
+            >
+              900
+            </div>
+          </div>
+          <!-- Slate -->
+          <div class="chai-flex chai-flex-col chai-gap-2">
+            <div
+              class="chai-text-sm chai-font-bold chai-text-slate-700 chai-mb-2"
+            >
+              Slate
+            </div>
+            <div
+              class="chai-h-12 chai-bg-slate-100 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-slate-800 chai-font-medium"
+            >
+              100
+            </div>
+            <div
+              class="chai-h-12 chai-bg-slate-300 chai-rounded-lg chai-shadow-sm chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-slate-900 chai-font-medium"
+            >
+              300
+            </div>
+            <div
+              class="chai-h-12 chai-bg-slate-500 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              500
+            </div>
+            <div
+              class="chai-h-12 chai-bg-slate-700 chai-rounded-lg chai-shadow-md chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-white chai-font-medium"
+            >
+              700
+            </div>
+            <div
+              class="chai-h-12 chai-bg-slate-900 chai-rounded-lg chai-shadow-lg chai-flex chai-items-center chai-justify-center chai-text-xs chai-text-slate-100 chai-font-medium"
+            >
+              900
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography Section -->
+    <section
+      class="chai-py-20 chai-px-6 chai-bg-slate-50 chai-border-t chai-border-slate-200"
+    >
+      <div class="chai-max-w-5xl chai-mx-auto">
+        <h2 class="chai-text-3xl chai-font-bold chai-text-slate-900 chai-mb-10">
+          Typography Scale
+        </h2>
+        <div
+          class="chai-flex chai-flex-col chai-gap-6 chai-bg-white chai-p-10 chai-rounded-3xl chai-shadow-xl chai-border chai-border-slate-100"
+        >
+          <div
+            class="chai-flex chai-items-end chai-gap-8 chai-border-b chai-border-slate-100 chai-pb-4"
+          >
+            <span class="chai-text-sm chai-text-slate-400 chai-w-16">6xl</span>
+            <span class="chai-text-6xl chai-font-extrabold chai-text-slate-900"
+              >Heading 1</span
+            >
+          </div>
+          <div
+            class="chai-flex chai-items-end chai-gap-8 chai-border-b chai-border-slate-100 chai-pb-4"
+          >
+            <span class="chai-text-sm chai-text-slate-400 chai-w-16">4xl</span>
+            <span class="chai-text-4xl chai-font-bold chai-text-slate-900"
+              >Heading 2</span
+            >
+          </div>
+          <div
+            class="chai-flex chai-items-end chai-gap-8 chai-border-b chai-border-slate-100 chai-pb-4"
+          >
+            <span class="chai-text-sm chai-text-slate-400 chai-w-16">2xl</span>
+            <span class="chai-text-2xl chai-font-semibold chai-text-slate-900"
+              >Heading 3</span
+            >
+          </div>
+          <div
+            class="chai-flex chai-items-end chai-gap-8 chai-border-b chai-border-slate-100 chai-pb-4"
+          >
+            <span class="chai-text-sm chai-text-slate-400 chai-w-16">lg</span>
+            <span class="chai-text-lg chai-font-medium chai-text-slate-900"
+              >Subtitle text</span
+            >
+          </div>
+          <div
+            class="chai-flex chai-items-end chai-gap-8 chai-border-b chai-border-slate-100 chai-pb-4"
+          >
+            <span class="chai-text-sm chai-text-slate-400 chai-w-16">base</span>
+            <span class="chai-text-base chai-font-normal chai-text-slate-700"
+              >Body text - The quick brown fox jumps over the lazy dog.</span
+            >
+          </div>
+          <div class="chai-flex chai-items-end chai-gap-8">
+            <span class="chai-text-sm chai-text-slate-400 chai-w-16">sm</span>
+            <span class="chai-text-sm chai-font-normal chai-text-slate-500"
+              >Caption text - The quick brown fox jumps over the lazy dog.</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components Section (Cards & Form) -->
+    <section
+      class="chai-py-20 chai-px-6 chai-bg-white chai-border-t chai-border-slate-200"
+    >
+      <div class="chai-max-w-6xl chai-mx-auto">
+        <h2
+          class="chai-text-3xl chai-font-bold chai-text-slate-900 chai-mb-10 chai-text-center"
+        >
+          Build Components Fast
+        </h2>
+
+        <!-- Cards -->
+        <div
+          class="chai-grid chai-grid-cols-1 md:chai-grid-cols-3 chai-gap-8 chai-mb-16"
+        >
+          <!-- Card 1 -->
+          <div
+            class="chai-bg-white chai-border chai-border-slate-200 chai-rounded-2xl chai-shadow-lg chai-overflow-hidden chai-transition-slow hover:chai-shadow-xl"
+          >
+            <div class="chai-h-48 chai-bg-indigo-500"></div>
+            <div class="chai-p-6">
+              <div
+                class="chai-text-sm chai-font-bold chai-text-indigo-600 chai-mb-2"
+              >
+                DESIGN
+              </div>
+              <h3
+                class="chai-text-xl chai-font-bold chai-text-slate-900 chai-mb-3"
+              >
+                Mastering ChaiCSS
+              </h3>
+              <p class="chai-text-slate-600 chai-mb-6">
+                Learn how to use utility classes to build modern layouts without
+                touching a single CSS file.
+              </p>
+              <button
+                class="chai-w-full chai-bg-slate-900 chai-text-white chai-py-3 chai-rounded-xl chai-font-bold chai-transition"
+              >
+                Read More
+              </button>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div
+            class="chai-bg-white chai-border chai-border-slate-200 chai-rounded-2xl chai-shadow-lg chai-overflow-hidden chai-transition-slow hover:chai-shadow-xl"
+          >
+            <div class="chai-h-48 chai-bg-emerald-500"></div>
+            <div class="chai-p-6">
+              <div
+                class="chai-text-sm chai-font-bold chai-text-emerald-600 chai-mb-2"
+              >
+                DEVELOPMENT
+              </div>
+              <h3
+                class="chai-text-xl chai-font-bold chai-text-slate-900 chai-mb-3"
+              >
+                Zero Dependencies
+              </h3>
+              <p class="chai-text-slate-600 chai-mb-6">
+                A completely standalone JS engine. No Webpack, no PostCSS, no
+                Node.js required.
+              </p>
+              <button
+                class="chai-w-full chai-bg-slate-900 chai-text-white chai-py-3 chai-rounded-xl chai-font-bold chai-transition"
+              >
+                Read More
+              </button>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div
+            class="chai-bg-white chai-border chai-border-slate-200 chai-rounded-2xl chai-shadow-lg chai-overflow-hidden chai-transition-slow hover:chai-shadow-xl"
+          >
+            <div class="chai-h-48 chai-bg-rose-500"></div>
+            <div class="chai-p-6">
+              <div
+                class="chai-text-sm chai-font-bold chai-text-rose-600 chai-mb-2"
+              >
+                PERFORMANCE
+              </div>
+              <h3
+                class="chai-text-xl chai-font-bold chai-text-slate-900 chai-mb-3"
+              >
+                Dynamic Parsing
+              </h3>
+              <p class="chai-text-slate-600 chai-mb-6">
+                Styles are evaluated in real-time as DOM elements are added,
+                using MutationObserver.
+              </p>
+              <button
+                class="chai-w-full chai-bg-slate-900 chai-text-white chai-py-3 chai-rounded-xl chai-font-bold chai-transition"
+              >
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form inside a container -->
+        <div
+          class="chai-max-w-2xl chai-mx-auto chai-bg-slate-50 chai-p-10 chai-rounded-3xl chai-border chai-border-slate-200 chai-shadow-inner"
+        >
+          <h3
+            class="chai-text-2xl chai-font-bold chai-text-slate-900 chai-mb-6"
+          >
+            Contact Us
+          </h3>
+          <form class="chai-flex chai-flex-col chai-gap-5">
+            <div class="chai-grid chai-grid-cols-2 chai-gap-5">
+              <div class="chai-flex chai-flex-col chai-gap-2">
+                <label
+                  class="chai-text-sm chai-font-semibold chai-text-slate-700"
+                  >First Name</label
+                >
+                <input
+                  type="text"
+                  class="chai-border chai-border-slate-300 chai-rounded-xl chai-p-3 chai-bg-white chai-text-slate-900 focus:chai-border-indigo-500 chai-transition"
+                  placeholder="Jane"
+                />
+              </div>
+              <div class="chai-flex chai-flex-col chai-gap-2">
+                <label
+                  class="chai-text-sm chai-font-semibold chai-text-slate-700"
+                  >Last Name</label
+                >
+                <input
+                  type="text"
+                  class="chai-border chai-border-slate-300 chai-rounded-xl chai-p-3 chai-bg-white chai-text-slate-900 chai-transition"
+                  placeholder="Doe"
+                />
+              </div>
+            </div>
+            <div class="chai-flex chai-flex-col chai-gap-2">
+              <label class="chai-text-sm chai-font-semibold chai-text-slate-700"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                class="chai-border chai-border-slate-300 chai-rounded-xl chai-p-3 chai-bg-white chai-text-slate-900 chai-transition"
+                placeholder="jane@example.com"
+              />
+            </div>
+            <div class="chai-flex chai-flex-col chai-gap-2">
+              <label class="chai-text-sm chai-font-semibold chai-text-slate-700"
+                >Message</label
+              >
+              <textarea
+                rows="4"
+                class="chai-border chai-border-slate-300 chai-rounded-xl chai-p-3 chai-bg-white chai-text-slate-900 chai-transition"
+                placeholder="How can we help you?"
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              class="chai-mt-2 chai-bg-indigo-600 chai-text-white chai-font-bold chai-py-4 chai-rounded-xl chai-shadow-lg chai-transition"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="chai-bg-slate-900 chai-py-12 chai-px-6 chai-text-center">
+      <div class="chai-text-2xl chai-font-black chai-text-white chai-mb-4">
+        Chai<span class="chai-text-indigo-400">CSS</span>
+      </div>
+      <p class="chai-text-slate-400 chai-mb-6">
+        Built from scratch in Vanilla JavaScript.
+      </p>
+      <div class="chai-flex chai-justify-center chai-gap-6 chai-text-slate-300">
+        <a href="#" class="chai-font-medium chai-transition">Twitter</a>
+        <a href="#" class="chai-font-medium chai-transition">GitHub</a>
+        <a href="#" class="chai-font-medium chai-transition">Discord</a>
+      </div>
+    </footer>
+
+    <!-- View Applied Styles Inspector Logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const input = document.getElementById("playground-input");
+        const preview = document.getElementById("playground-preview");
+
+        if (input && preview) {
+          input.addEventListener("input", (e) => {
+            preview.className = e.target.value;
+          });
+        }
+
+        // Inspector Tooltip Setup
+        const tooltip = document.createElement("div");
+        tooltip.className =
+          "chai-fixed chai-z-50 chai-bg-slate-900 chai-text-white chai-text-xs chai-font-mono chai-p-3 chai-rounded-lg chai-shadow-2xl chai-pointer-events-none chai-hidden chai-leading-loose chai-border chai-border-slate-700";
+        tooltip.style.maxWidth = "400px";
+        document.body.appendChild(tooltip);
+
+        document.addEventListener("mouseover", (e) => {
+          // Find closest element with styles
+          const el = e.target.closest("[data-chai-styles]");
+          if (el && e.shiftKey) {
+            const styles = el.getAttribute("data-chai-styles");
+            if (styles) {
+              const formatted = styles
+                .split("; ")
+                .map((s) => {
+                  if (!s) return "";
+                  const [k, v] = s.split(":");
+                  return `<span class="chai-text-indigo-300">${k}</span>: <span class="chai-text-rose-300">${v}</span>;`;
+                })
+                .join("<br>");
+              tooltip.innerHTML = `<div class="chai-font-bold chai-text-slate-400 chai-mb-2 chai-border-b chai-border-slate-700 chai-pb-1">Applied Styles</div>${formatted}`;
+              tooltip.classList.remove("chai-hidden");
+            }
+          }
+        });
+
+        document.addEventListener("mousemove", (e) => {
+          if (!tooltip.classList.contains("chai-hidden")) {
+            tooltip.style.left = e.clientX + 15 + "px";
+            tooltip.style.top = e.clientY + 15 + "px";
+          }
+        });
+
+        document.addEventListener("mouseout", (e) => {
+          tooltip.classList.add("chai-hidden");
+        });
+
+        document.addEventListener("keyup", (e) => {
+          if (e.key === "Shift") {
+            tooltip.classList.add("chai-hidden");
+          }
+        });
+      });
+    </script>
+
+    <!-- Help floating badge -->
+    <div
+      class="chai-fixed chai-bottom-6 chai-right-6 chai-bg-white chai-p-4 chai-rounded-xl chai-shadow-2xl chai-border chai-border-slate-200 chai-flex chai-items-center chai-gap-3 chai-z-50 chai-cursor-pointer"
+    >
+      <div
+        class="chai-bg-indigo-100 chai-text-indigo-600 chai-font-bold chai-p-2 chai-rounded-lg"
+      >
+        TIP
+      </div>
+      <div class="chai-text-sm chai-font-medium chai-text-slate-700">
+        Hold
+        <kbd
+          class="chai-bg-slate-100 chai-border chai-border-slate-300 chai-px-2 chai-py-1 chai-rounded chai-text-xs"
+          >Shift</kbd
+        >
+        & hover to inspect styles
+      </div>
+    </div>
+  </body>
+</html>

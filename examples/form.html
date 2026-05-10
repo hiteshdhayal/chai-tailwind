@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Example - ChaiCSS</title>
+    <script src="../chai.js"></script>
+  </head>
+  <body
+    class="chai-bg-slate-100 chai-min-h-screen chai-flex chai-items-center chai-justify-center chai-p-6"
+  >
+    <div
+      class="chai-w-full chai-max-w-md chai-bg-white chai-rounded-3xl chai-shadow-2xl chai-overflow-hidden"
+    >
+      <div class="chai-bg-indigo-600 chai-p-8 chai-text-white chai-text-center">
+        <h2 class="chai-text-3xl chai-font-extrabold chai-tracking-tight">
+          Create Account
+        </h2>
+        <p class="chai-text-indigo-200 chai-mt-2">
+          Join us today. It takes only a minute.
+        </p>
+      </div>
+
+      <form class="chai-p-8 chai-flex chai-flex-col chai-gap-5">
+        <div class="chai-flex chai-flex-col chai-gap-2">
+          <label class="chai-text-sm chai-font-bold chai-text-slate-700"
+            >Full Name</label
+          >
+          <input
+            type="text"
+            class="chai-w-full chai-border chai-border-slate-300 chai-rounded-xl chai-p-3 chai-text-slate-900 chai-transition focus:chai-border-indigo-500"
+            placeholder="John Doe"
+          />
+        </div>
+
+        <div class="chai-flex chai-flex-col chai-gap-2">
+          <label class="chai-text-sm chai-font-bold chai-text-slate-700"
+            >Email Address</label
+          >
+          <input
+            type="email"
+            class="chai-w-full chai-border chai-border-slate-300 chai-rounded-xl chai-p-3 chai-text-slate-900 chai-transition focus:chai-border-indigo-500"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="chai-flex chai-flex-col chai-gap-2">
+          <label class="chai-text-sm chai-font-bold chai-text-slate-700"
+            >Password</label
+          >
+          <input
+            type="password"
+            class="chai-w-full chai-border chai-border-slate-300 chai-rounded-xl chai-p-3 chai-text-slate-900 chai-transition focus:chai-border-indigo-500"
+            placeholder="••••••••"
+          />
+        </div>
+
+        <div class="chai-flex chai-items-center chai-gap-2 chai-mt-2">
+          <input
+            type="checkbox"
+            class="chai-w-4 chai-h-4 chai-cursor-pointer"
+          />
+          <label class="chai-text-sm chai-text-slate-600"
+            >I agree to the
+            <a href="#" class="chai-text-indigo-600 chai-font-bold"
+              >Terms of Service</a
+            ></label
+          >
+        </div>
+
+        <button
+          type="button"
+          class="chai-w-full chai-bg-indigo-600 chai-text-white chai-font-bold chai-py-4 chai-rounded-xl chai-shadow-lg chai-mt-4 chai-transition"
+        >
+          Sign Up Now
+        </button>
+
+        <p class="chai-text-center chai-text-sm chai-text-slate-500 chai-mt-4">
+          Already have an account?
+          <a href="#" class="chai-text-indigo-600 chai-font-bold">Log in</a>
+        </p>
+      </form>
+    </div>
+  </body>
+</html>
